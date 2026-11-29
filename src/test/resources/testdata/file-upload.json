@@ -1,0 +1,22 @@
+{
+  "images": [
+    {
+      "fileName": "sample-image.png",
+      "category": "small",
+      "expectedExtension": "png",
+      "description": "Small QA illustration (PNG, 554x554, ~20 KB)"
+    },
+    {
+      "fileName": "sample-image.jpg",
+      "category": "large",
+      "expectedExtension": "jpg",
+      "description": "Large QA illustration (JPG, 1939x1304, ~238 KB)"
+    }
+  ],
+  "emptyUpload": [
+    {
+      "expectedHeading": "Internal Server Error",
+      "expectedMessage": "No file was chosen. Please choose a file to upload."
+    }
+  ]
+}

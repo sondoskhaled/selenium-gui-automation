@@ -2,7 +2,7 @@ package com.seniorqc.gui.tests;
 
 import com.seniorqc.gui.base.BaseTest;
 import com.seniorqc.gui.data.TestDataProviders;
-import com.seniorqc.gui.data.TestDataProviders.DynamicLoadingData;
+import com.seniorqc.gui.data.TestDataProviders.WelcomeMessage;
 import com.seniorqc.gui.pages.HomePage;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
@@ -14,11 +14,11 @@ import org.testng.annotations.Test;
 public class DynamicLoadingTest extends BaseTest {
 
     @Test(groups = "dynamic-loading",
-            dataProvider = "dynamicLoading", dataProviderClass = TestDataProviders.class,
+            dataProvider = "welcomeMessages", dataProviderClass = TestDataProviders.class,
             description = "Example 2: wait for the rendered element and verify its exact text")
-    @Story("Scenario B - element rendered after the fact")
+    @Story("Verify dynamically loaded welcome message")
     @Severity(SeverityLevel.CRITICAL)
-    public void elementRenderedAfterTheFact(DynamicLoadingData data) {
+    public void showsWelcomeMessageAfterLoading(WelcomeMessage message) {
         new HomePage(driver())
                 .open()
                 .openDynamicLoading()
@@ -27,6 +27,6 @@ public class DynamicLoadingTest extends BaseTest {
                 .verifyPageOpened()
                 .clickStart()
                 .waitForLoadingToFinish()
-                .verifyFinishText(data.expectedText());
+                .verifyFinishText(message.expectedText());
     }
 }

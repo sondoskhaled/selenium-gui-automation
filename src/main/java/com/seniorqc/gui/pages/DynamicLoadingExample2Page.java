@@ -4,16 +4,12 @@ import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-/**
- * Example 2: the result element is NOT in the DOM until loading completes,
- * so it is located by a fresh visibility wait rather than a cached element.
- */
 public class DynamicLoadingExample2Page extends BasePage {
 
     private static final String PATH = "/dynamic_loading/2";
-    private static final By START_BUTTON = By.cssSelector("#start button");
+    private static final By START_BUTTON = By.xpath("//div[@id='start']/button");
     private static final By LOADING_INDICATOR = By.id("loading");
-    private static final By FINISH_TEXT = By.cssSelector("#finish h4");
+    private static final By FINISH_TEXT = By.xpath("//div[@id='finish']/h4");
 
     public DynamicLoadingExample2Page(WebDriver driver) {
         super(driver);

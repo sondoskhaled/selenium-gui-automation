@@ -1,9 +1,0 @@
-{
-  "fileUpload": [
-    { "fileName": "sample-image.png" },
-    { "fileName": "sample-image.jpg" }
-  ],
-  "dynamicLoading": [
-    { "expectedText": "Hello World!" }
-  ]
-}

@@ -24,7 +24,6 @@ public class FileUploadPage extends BasePage {
         return this;
     }
 
-    /** Types the absolute path into the file input; no OS dialog is involved, so it works headless. */
     @Step("Choose file {file}")
     public FileUploadPage chooseFile(Path file) {
         if (!Files.isRegularFile(file)) {
@@ -39,5 +38,11 @@ public class FileUploadPage extends BasePage {
     public UploadResultPage submit() {
         click(SUBMIT_BUTTON);
         return new UploadResultPage(driver);
+    }
+
+    @Step("Click Upload without choosing a file")
+    public UploadErrorPage submitWithoutFile() {
+        click(SUBMIT_BUTTON);
+        return new UploadErrorPage(driver);
     }
 }

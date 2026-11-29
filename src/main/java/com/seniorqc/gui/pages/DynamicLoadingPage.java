@@ -7,7 +7,7 @@ import org.openqa.selenium.WebDriver;
 public class DynamicLoadingPage extends BasePage {
 
     private static final String PATH = "/dynamic_loading";
-    private static final By EXAMPLE_2_LINK = By.partialLinkText("Example 2");
+    private static final By EXAMPLE_2_LINK = By.xpath("//a[@href='/dynamic_loading/2']");
 
     public DynamicLoadingPage(WebDriver driver) {
         super(driver);

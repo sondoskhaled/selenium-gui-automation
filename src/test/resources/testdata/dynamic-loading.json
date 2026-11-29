@@ -1,0 +1,7 @@
+{
+  "welcomeMessages": [
+    {
+      "expectedText": "Hello World!"
+    }
+  ]
+}

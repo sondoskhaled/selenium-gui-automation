@@ -15,14 +15,9 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/**
- * Browser lifecycle for every test: a fresh browser per test method, always closed afterwards.
- * The failure-evidence listener is registered here (not in suite XML) so it also applies to -Dtest runs.
- */
 @Listeners(FailureEvidenceListener.class)
 public abstract class BaseTest {
 
-    /** Fails fast on an unsupported browser value before any test starts. */
     @BeforeSuite(alwaysRun = true)
     public void validateEnvironment() {
         writeAllureEnvironment(Config.browser());

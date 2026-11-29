@@ -18,13 +18,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
-/**
- * Captures a screenshot and page source when a test method fails.
- * <p>
- * Uses IInvokedMethodListener#afterInvocation because it runs right after the test method and
- * before @AfterMethod closes the browser (ITestListener#onTestFailure runs after @AfterMethod).
- */
+
 public class FailureEvidenceListener implements IInvokedMethodListener {
 
     private static final Logger LOG = LoggerFactory.getLogger(FailureEvidenceListener.class);
@@ -40,21 +37,34 @@ public class FailureEvidenceListener implements IInvokedMethodListener {
             LOG.warn("No browser available to capture failure evidence for {}", result.getName());
             return;
         }
+        String name = screenshotName(result);
         try {
             byte[] png = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
-            Path file = Path.of("target", "screenshots", Config.browser().id(),
-                    result.getTestClass().getRealClass().getSimpleName() + "_" + result.getName()
-                            + "_" + LocalDateTime.now().format(STAMP) + ".png");
+            Allure.addAttachment("Failure screenshot - " + name, "image/png", new ByteArrayInputStream(png), "png");
+            Path file = Path.of("target", "screenshots", Config.browser().id(), name + ".png");
             Files.createDirectories(file.getParent());
             Files.write(file, png);
-            LOG.error("Test '{}' failed; screenshot saved to {}", result.getName(), file.toAbsolutePath());
-
-            Allure.addAttachment("Failure screenshot", "image/png", new ByteArrayInputStream(png), "png");
+            LOG.error("Test '{}' failed: {}. Screenshot saved to {}", result.getName(),
+                    result.getThrowable(), file.toAbsolutePath());
+        } catch (Exception e) {
+            LOG.warn("Could not capture failure screenshot for {}", result.getName(), e);
+        }
+        try {
             Allure.addAttachment("Page source", "text/html",
                     new ByteArrayInputStream(driver.getPageSource().getBytes(StandardCharsets.UTF_8)), "html");
         } catch (Exception e) {
-            // Evidence capture must never hide the original test failure.
-            LOG.warn("Could not capture failure evidence for {}: {}", result.getName(), e.toString());
+            LOG.warn("Could not capture page source for {}", result.getName(), e);
         }
+    }
+
+    private static String screenshotName(ITestResult result) {
+        String data = Arrays.stream(result.getParameters()).map(String::valueOf).collect(Collectors.joining("_"));
+        String name = result.getTestClass().getRealClass().getSimpleName() + "_" + result.getName()
+                + (data.isEmpty() ? "" : "_" + data);
+        name = name.replaceAll("[^A-Za-z0-9._-]+", "-");
+        if (name.length() > 120) {
+            name = name.substring(0, 120);
+        }
+        return name + "_" + LocalDateTime.now().format(STAMP);
     }
 }

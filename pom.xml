@@ -112,6 +112,8 @@
                 <configuration>
                     <reportVersion>${allure.report.version}</reportVersion>
                     <resultsDirectory>allure-results</resultsDirectory>
+                    <!-- One self-contained index.html that opens directly from disk (no report server needed). -->
+                    <singleFile>true</singleFile>
                 </configuration>
             </plugin>
         </plugins>

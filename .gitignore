@@ -12,7 +12,9 @@ logs/
 screenshots/
 
 # IDE
-.idea/
+.idea/*
+# Shared: project inspection profile (declares the TestNG groups for IntelliJ's 'Undefined group name' inspection)
+!.idea/inspectionProfiles/
 *.iml
 .vscode/
 *.code-workspace

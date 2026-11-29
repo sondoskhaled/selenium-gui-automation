@@ -7,8 +7,8 @@ import org.openqa.selenium.WebDriver;
 
 public class HomePage extends BasePage {
 
-    private static final By FILE_UPLOAD_LINK = By.linkText("File Upload");
-    private static final By DYNAMIC_LOADING_LINK = By.linkText("Dynamic Loading");
+    private static final By FILE_UPLOAD_LINK = By.cssSelector("a[href='/upload']");
+    private static final By DYNAMIC_LOADING_LINK = By.cssSelector("a[href='/dynamic_loading']");
 
     public HomePage(WebDriver driver) {
         super(driver);

@@ -10,10 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 
-/**
- * Shared explicit-wait based interactions and verifications for all page objects.
- * Implicit waits are disabled (see DriverManager); every interaction waits explicitly.
- */
+
 public abstract class BasePage {
 
     protected final Logger log = LoggerFactory.getLogger(getClass());
@@ -45,12 +42,16 @@ public abstract class BasePage {
         return waitVisible(locator).getText();
     }
 
-    /** Exact (case-sensitive) text comparison with a descriptive failure message. */
     protected void verifyText(By locator, String expected, String description) {
         String actual = textOf(locator);
         log.info("Verify {}: expected='{}', actual='{}'", description, expected, actual);
         Assert.assertEquals(actual, expected,
                 description + " mismatch (locator " + locator + ", page " + driver.getCurrentUrl() + ")");
+    }
+
+    protected void verifyAbsent(By locator, String description) {
+        Assert.assertTrue(driver.findElements(locator).isEmpty(),
+                description + " should not be present (locator " + locator + ", page " + driver.getCurrentUrl() + ")");
     }
 
     protected void verifyUrlEndsWith(String path) {
