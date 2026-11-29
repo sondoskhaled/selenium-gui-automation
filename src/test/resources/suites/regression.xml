@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="GUI Regression" verbose="1">
+    <!-- FailureEvidenceListener is registered via @Listeners on BaseTest. -->
+
+    <test name="File Upload">
+        <classes>
+            <class name="com.seniorqc.gui.tests.FileUploadTest"/>
+        </classes>
+    </test>
+
+    <test name="Dynamic Loading">
+        <classes>
+            <class name="com.seniorqc.gui.tests.DynamicLoadingTest"/>
+        </classes>
+    </test>
+</suite>
